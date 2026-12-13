@@ -1764,7 +1764,7 @@ pre .deletion {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(120deg, rgba(17,24,39,0.251) 0%, rgba(17,24,39,0.251) 100%);
+  background: linear-gradient(120deg, rgba(44,44,52,0.188) 0%, rgba(44,44,52,0.188) 100%);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   padding-top: 2px;
