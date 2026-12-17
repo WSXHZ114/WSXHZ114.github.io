@@ -370,3 +370,101 @@ html.dark .paginator a.active {
   background: rgba(51, 144, 255, 0.35) !important;
   color: inherit !important;
 }
+
+/* ---------- 12. 文章目录（TOC）：单行 + 横向滚动 + 自适应高度 ---------- */
+
+/* 桌面端（≥1200px）：目录宽度随内容自适应，正文栏占剩余宽度 */
+@media (min-width: 1200px) {
+  html .page-container .main-content-container .main-content-body .main-content.has-toc {
+    width: 88% !important;
+    max-width: 1280px !important;
+  }
+
+  /* 目录卡片宽度 = 内容宽度：短目录窄、长标题宽，限制在 220~480px 之间 */
+  .main-content .post-page-container.show-toc .toc-content-container {
+    flex: 0 0 auto !important;
+    width: fit-content !important;
+    min-width: 220px !important;
+    max-width: 480px !important;
+  }
+
+  /* 正文栏填满剩余空间：目录变宽，正文就相应变窄；目录变窄，正文就变宽 */
+  .main-content .post-page-container.show-toc .article-content-container {
+    flex: 1 1 0% !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+}
+
+/* 窄屏（<1200px）：自动隐藏目录和切换按钮，正文恢复全宽 */
+@media (max-width: 1199px) {
+  .main-content .post-page-container.show-toc .toc-content-container {
+    display: none !important;
+  }
+  .main-content .post-page-container.show-toc .article-content-container {
+    width: 100% !important;
+  }
+  .post-tools-container .page-aside-toggle {
+    display: none !important;
+  }
+  html .page-container .main-content-container .main-content-body .main-content.has-toc {
+    max-width: 860px !important;
+  }
+}
+
+/* 目录卡片：高度贴合内容（不拉伸），玻璃外观 + 可横向滚动 */
+.main-content .post-page-container.show-toc .toc-content-container {
+  align-self: flex-start !important;
+  height: auto !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 32px rgba(180, 83, 9, 0.08) !important;
+  padding: 16px 14px !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(180, 83, 9, 0.30) transparent;
+}
+
+/* 细滚动条，内容超出时出现 */
+.main-content .post-page-container.show-toc .toc-content-container::-webkit-scrollbar {
+  display: block !important;
+  width: 6px !important;
+  height: 6px !important;
+}
+.main-content .post-page-container.show-toc .toc-content-container::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+.main-content .post-page-container.show-toc .toc-content-container::-webkit-scrollbar-thumb {
+  background: rgba(180, 83, 9, 0.30) !important;
+  border-radius: 3px !important;
+  border: none !important;
+}
+
+/* 目录内所有文字保持单行；超长时由容器横向滚动，绝不换行 */
+.post-toc-wrap .post-toc,
+.post-toc-wrap .post-toc .page-title,
+.post-toc-wrap .post-toc .nav-item,
+.post-toc-wrap .post-toc .nav-item a,
+.post-toc-wrap .post-toc .nav-item span {
+  white-space: nowrap !important;
+}
+.post-toc-wrap .post-toc .nav-item {
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.8 !important;
+}
+
+/* 暗色主题 */
+html.dark .main-content .post-page-container.show-toc .toc-content-container {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+html.dark .main-content .post-page-container.show-toc .toc-content-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
